@@ -1,0 +1,326 @@
+/* --- 1. VARIABLES & RESET --- */
+:root {
+    --primary-blue: #38bdf8;      /* Sky Blue */
+    --light-blue: #012714;       /* Deep Forest Green for tags */
+    --cert-gold: #24fbba;        /* Neon Mint accent */
+    --bg-dark: #09043b;          /* Deep Navy Background */
+    --card-bg: #cd3700;          /* Custom Deep Orange Card Color */
+    --text-main: #f1f5f9;        /* Off-white text */
+    --github-white: #ffffff;
+    --linkedin-purple: #7911f0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body { 
+    margin: 0; 
+    font-family: 'Segoe UI', Roboto, sans-serif; 
+    background: var(--bg-dark); 
+    color: var(--text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* --- 2. BANNER (Original Form - No Card) --- */
+.main-banner {
+    min-height: 450px;
+    height: auto; 
+    background-image: url('banner.jpg');
+    /* 100% auto ensures the full width is seen without zooming the face/details */
+    background-size: 100% auto; 
+    background-repeat: no-repeat;
+    background-position: center top; 
+    background-attachment: scroll; 
+    background-color: #ffffff; /* Matches white base of original image */
+    
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.highlight-box {
+    background: transparent !important; 
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    animation: bannerEntrance 1.2s ease-out;
+}
+
+.main-banner h1 {
+    font-size: 3.5rem;
+    margin: 0;
+    color: #1a1a1a; /* Dark text for visibility on white background */
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.main-banner p {
+    font-size: 1.4rem;
+    color: #444444;
+    margin-top: 10px;
+    font-weight: 500;
+}
+
+.banner-divider {
+    height: 4px;
+    width: 60px;
+    background: var(--primary-blue);
+    margin: 15px auto;
+    border-radius: 10px;
+}
+
+/* --- 3. LAYOUT CONTAINERS --- */
+.container { 
+    max-width: 1100px; 
+    margin: 60px auto; 
+    padding: 0 20px; 
+}
+
+.section-title {
+    font-size: 2rem;
+    margin-bottom: 30px;
+    border-left: 5px solid var(--primary-blue);
+    padding-left: 15px;
+}
+
+.about-flex-container, .card, .cert-card-item, footer {
+    background: var(--card-bg) !important;
+    color: var(--text-main);
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* --- 4. ABOUT SECTION --- */
+.about-flex-container { 
+    display: flex; 
+    align-items: center; 
+    gap: 40px; 
+    padding: 35px; 
+}
+
+.profile-side { flex: 0 0 280px; }
+
+.about-image { 
+    width: 100%; 
+    border-radius: 12px; 
+    border: 3px solid var(--primary-blue); 
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+}
+
+.skills-tags span { 
+    display: inline-block; 
+    background: var(--light-blue); 
+    color: var(--cert-gold); 
+    padding: 6px 14px; 
+    border-radius: 20px; 
+    margin: 4px; 
+    font-weight: 600; 
+    font-size: 0.85rem;
+    border: 1px solid var(--cert-gold);
+}
+
+/* --- 5. PROJECTS SECTION (With Scrollbar) --- */
+.projects-scroll-area {
+    max-height: 700px; /* Limits height to allow internal scrolling */
+    overflow-y: auto;
+    padding-right: 10px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary-blue) transparent;
+}
+
+.grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); 
+    gap: 25px; 
+}
+
+.card { 
+    padding: 25px; 
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    border-color: var(--primary-blue);
+}
+
+.project-icon { 
+    font-size: 2.2rem; 
+    color: var(--primary-blue); 
+    margin-bottom: 10px; 
+}
+
+.tag {
+    float: right;
+    background: rgba(0,0,0,0.2);
+    padding: 2px 10px;
+    border-radius: 10px;
+    font-size: 0.75rem;
+    color: var(--cert-gold);
+}
+
+.link-btn { 
+    text-decoration: none; 
+    font-size: 0.95rem; 
+    font-weight: 700; 
+    color: var(--primary-blue); 
+    display: flex; 
+    align-items: center; 
+    gap: 8px; 
+    margin-top: 15px;
+}
+
+/* --- 6. CERTIFICATES --- */
+.scroll-wrapper {
+    overflow-x: auto;
+    padding: 15px 0;
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary-blue) transparent;
+}
+
+.scroll-container { 
+    display: inline-flex; 
+    gap: 20px; 
+}
+
+.cert-card-item {
+    padding: 20px; 
+    width: 320px;
+    flex-shrink: 0; 
+    text-align: center; 
+    border-top: 5px solid var(--cert-gold) !important;
+    height: 320px; 
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.cert-card-item img { 
+    width: 100%; 
+    height: 180px; 
+    object-fit: contain; 
+    background: rgba(0,0,0,0.3); 
+    border-radius: 8px; 
+    cursor: zoom-in;
+}
+
+/* --- 7. MODAL --- */
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 9999;
+    left: 0; top: 0; width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.95);
+    justify-content: center; align-items: center;
+}
+
+.modal-content { 
+    max-width: 90%; 
+    max-height: 85%; 
+    border-radius: 10px; 
+    border: 2px solid var(--primary-blue); 
+}
+
+.close-btn { 
+    position: absolute; 
+    top: 20px; 
+    right: 40px; 
+    color: white; 
+    font-size: 50px; 
+    cursor: pointer; 
+}
+
+/* --- 8. FOOTER --- */
+footer { 
+    text-align: center; 
+    padding: 60px 0; 
+    margin-top: 50px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.socials a { 
+    font-size: 2rem; 
+    color: var(--text-main); 
+    margin: 0 15px; 
+    transition: 0.3s ease; 
+    display: inline-block; 
+}
+
+.socials a:hover { 
+    color: var(--primary-blue); 
+    transform: scale(1.2) translateY(-5px); 
+}
+
+/* --- 9. ANIMATIONS & RESPONSIVE --- */
+@keyframes bannerEntrance {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+    .about-flex-container { flex-direction: column; text-align: center; }
+    .profile-side { flex: 0 0 auto; width: 220px; }
+    .main-banner { background-size: cover; height: 350px; } /* Cover on mobile for better fit */
+    .main-banner h1 { font-size: 2.5rem; }
+}
+/* --- 5. PROJECTS SECTION (Horizontal Scroll) --- */
+.projects-scroll-area {
+    overflow-x: auto; /* Enable horizontal scrolling */
+    padding: 20px 0;
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary-blue) transparent;
+}
+
+/* Force cards into one single line */
+.projects-scroll-area .grid { 
+    display: flex; 
+    flex-wrap: nowrap; 
+    gap: 25px; 
+    width: max-content; /* Ensures the container expands with the cards */
+}
+
+.card { 
+    width: 350px; /* Fixed width so they look uniform in the row */
+    flex-shrink: 0; /* Prevents cards from squishing */
+    padding: 25px; 
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    border-color: var(--primary-blue);
+}
+
+/* Custom Scrollbar for Projects */
+.projects-scroll-area::-webkit-scrollbar {
+    height: 8px; /* Horizontal scrollbar height */
+}
+.projects-scroll-area::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+.projects-scroll-area::-webkit-scrollbar-thumb {
+    background: var(--primary-blue);
+    border-radius: 10px;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-dark); }
+::-webkit-scrollbar-thumb { background: var(--primary-blue); border-radius: 10px; }
